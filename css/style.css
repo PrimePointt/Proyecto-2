@@ -1,0 +1,25 @@
+.menu{
+
+    padding: 10px;
+    margin-bottom: 30px;
+    background-color: #fafafa;
+    border: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    border-radius: 8px;
+    text-align: right;
+    flex-wrap: wrap;
+}
+.menu ul{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    text-align: right;
+}
+.menu ul a{
+    text-decoration: none;
+    text-align: right;
+}
