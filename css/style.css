@@ -1,25 +1,312 @@
-.menu{
-
-    padding: 10px;
-    margin-bottom: 30px;
-    background-color: #fafafa;
-    border: 1px solid #eee;
-    position: sticky;
-    top: 0;
-    border-radius: 8px;
-    text-align: right;
-    flex-wrap: wrap;
-}
-.menu ul{
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    list-style-type: none;
+/* --- GENERALES Y NAVEGACIÓN --- */
+body {
+    font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
-    text-align: right;
+    line-height: 1.6;
+    color: #333;
 }
-.menu ul a{
+
+main {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.menu {
+    background-color: #fafafa;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.menu ul {
+    display: flex;
+    justify-content: flex-end;
+    list-style-type: none;
+    margin: 0;
+    padding: 10px 20px;
+}
+
+.menu ul a {
+    display: inline-block;
+    padding: 10px 15px;
     text-decoration: none;
-    text-align: right;
+    color: #333;
+    border: 2px solid transparent;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.menu ul a:hover {
+    border-color: #007bff;
+    color: #007bff;
+    cursor: pointer;
+}
+
+/* --- BOTONES --- */
+.boton {
+    display: inline-block;
+    background-color: #007bff;
+    color: #fff;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.boton:hover {
+    background-color: #0056b3;
+}
+
+.boton-volver {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 2;
+    padding: 10px 20px;
+    border: 2px solid white;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.boton-volver:hover {
+    background-color: white;
+    color: #333;
+}
+
+/* --- ENCABEZADOS DE PÁGINA (HERO) --- */
+.encabezado-principal, .encabezado-como-funciona, .encabezado-tipos {
+    background-image: url('../img/enca.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.encabezado-principal { height: 80vh; }
+.encabezado-como-funciona, .encabezado-tipos { height: 50vh; }
+
+.encabezado-principal::before, .encabezado-como-funciona::before, .encabezado-tipos::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.encabezado-contenido {
+    position: relative;
+    z-index: 2;
+}
+
+.encabezado-principal h2, .encabezado-como-funciona h1, .encabezado-tipos h1 {
+    font-size: 4em;
+    margin-bottom: 25px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+/* --- CONTENEDORES DE DOS COLUMNAS --- */
+.info-contenedor, .columnas-contenedor {
+    display: flex;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 20px;
+    align-items: center;
+}
+
+.info-imagen {
+    flex: 1;
+    max-width: 40%;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.info-imagen img {
+    width: 100%;
+    display: block;
+}
+
+.info-texto {
+    flex: 1.5;
+}
+
+.info-texto h2 {
+    font-size: 2.2em;
+    color: #333;
+    margin-top: 0;
+}
+
+.info-texto p {
+    font-size: 1.1em;
+    line-height: 1.7;
+}
+
+.columna {
+    flex: 1;
+    text-align: center;
+}
+
+.columna img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.columna h2 {
+    font-size: 1.8em;
+    color: #333;
+}
+
+.columna p {
+    font-size: 1em;
+    line-height: 1.6;
+}
+
+/* --- PÁGINA TIPOS: CARRUSEL Y DESCRIPCIÓN --- */
+.carrusel {
+    max-width: 400px;
+    position: relative;
+    margin: auto;
+    margin-top: 20px;
+}
+
+.diapositiva {
+    display: none;
+}
+
+.diapositiva img {
+    width: 100%;
+    vertical-align: middle;
+}
+
+.desvanecer {
+  animation-name: desvanecer;
+  animation-duration: 1.5s;
+}
+
+@keyframes desvanecer {
+  from {opacity: .4} 
+  to {opacity: 1}
+}
+
+.texto-descripcion p {
+    text-align: left;
+    margin-bottom: 20px;
+    font-size: 1.1em;
+}
+
+/* --- SECCIONES EXTRA Y PIE DE PÁGINA --- */
+.seccion-extra {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 40px 20px 0;
+    border-top: 1px solid #e0e0e0;
+}
+
+.pie-pagina {
+    border-top: 1px solid #e0e0e0;
+    padding: 20px 40px;
+    margin-top: 60px;
+    color: #777;
+    font-size: 0.9em;
+}
+
+.pie-pagina p {
+    margin: 5px 0;
+}
+
+
+
+/* --- ESTILOS PARA LA SECCIÓN EXTRA --- */
+.seccion-extra {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 40px 20px 0;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* Contenedor para los botones */
+.grupo-botones {
+    margin-bottom: 40px; /* Espacio entre los botones y el desplegable */
+}
+
+/* Estilo para los botones grandes con contorno */
+.boton-grande {
+    display: block; /* Ocupa todo el ancho disponible */
+    background-color: #0d6efd;
+    color: white;
+    padding: 15px 25px; /* Padding generoso para hacerlo grande */
+    margin-bottom: 15px; /* Espacio entre los botones */
+    text-align: center;
+    text-decoration: none;
+    font-size: 1.2em;
+    font-weight: bold;
+    border-radius: 8px;
+    border: 2px solid #0d6efd; /* Contorno del mismo color */
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.boton-grande:hover {
+    background-color: #fff; 
+    color: #0d6efd;
+}
+
+
+.desplegable {
+    border-bottom: 1px solid #ccc;
+}
+
+.desplegable summary {
+    font-size: 1.5em;
+    font-weight: 600;
+    padding: 15px 0;
+    cursor: pointer;
+    list-style: none; 
+    position: relative;
+    padding-right: 30px; 
+}
+
+
+.desplegable summary::after {
+    content: '▼';
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: transform 0.2s;
+    font-size: 0.8em;
+}
+
+
+.desplegable[open] > summary::after {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.desplegable-contenido {
+    padding: 10px 0 20px 0;
+    line-height: 1.8;
+}
+
+.desplegable-contenido p {
+    margin: 5px 0;
 }

@@ -1,11 +1,76 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Tipos de Servidores Web</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    
+
+    <div class="menu">
+        <nav>
+            <ul>
+                <li><a href="index.html">Página Principal</a></li>
+                <li><a href="tipos.html">Tipos de Servidores</a></li>
+                <li><a href="comofunciona.html">Como funciona?</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <section class="encabezado-tipos">
+        <div class="encabezado-contenido">
+            <h1>Tipos de Servidores</h1>
+        </div>
+        <a href="index.html" class="boton-volver">Regresar</a>
+    </section>
+
+    <main class="columnas-contenedor">
+        
+        <div class="columna">
+            <h2>QUÉ ES UN SERVIDOR WEB?</h2>
+            
+            <div class="carrusel">
+                <div class="diapositiva desvanecer">
+                    <img src="img/tipo1.jpg" alt="">
+                </div>
+                <div class="diapositiva desvanecer">
+                    <img src="img/prin.png" alt="">
+                </div>
+            </div>
+        </div>
+
+        <div class="columna texto-descripcion">
+            <p><b>Apache:</b> es el servidor más popular y de código abierto. Se caracteriza por su flexibilidad y compatibilidad con la mayoría de sistemas operativos y tecnologías web, ideal para sitios de todo tamaño.</p>
+            <p><b>Nginx:</b> es un servidor ligero y rápido que maneja eficientemente muchas conexiones al mismo tiempo. Se utiliza especialmente en sitios con alto tráfico debido a su rendimiento.</p>
+            <p><b>Microsoft IIS:</b> es el servidor de Microsoft. Se integra con Windows Server y permite administrar aplicaciones web dentro del ecosistema de Microsoft.</p>
+            <p><b>LiteSpeed:</b> es conocido por su velocidad y optimización para sitios con alto volumen de visitas. Ofrece mayor eficiencia en la carga de páginas y soporte para WordPress.</p>
+        </div>
+
+    </main>
+
+    <footer class="pie-pagina">
+        <p>@Bryan_Solis</p>
+        <p>_Programacion_Web_</p>
+    </footer>
+
+    <script>
+        let slideIndex = 0;
+        showSlides();
+
+        function showSlides() {
+            let i;
+           
+            let slides = document.getElementsByClassName("diapositiva");
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";  
+            }
+            slideIndex++;
+            if (slideIndex > slides.length) {slideIndex = 1}    
+            slides[slideIndex-1].style.display = "block";  
+            setTimeout(showSlides, 2000); 
+        }
+    </script>
+
 </body>
 </html>
